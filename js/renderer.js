@@ -93,7 +93,7 @@ export class Renderer {
         
         // Platform top highlight
         ctx.fillStyle = '#ffffff';
-        ctx.fillRect(platform.x, platform.y, platform.width, 2);
+        ctx.fillRect( platform.x, platform.y, platform.width, 2);
         
         // Reset shadow
         ctx.shadowBlur = 0;
@@ -146,13 +146,45 @@ export class Renderer {
         const w = lander.width;
         const h = lander.height;
         
-        // Draw thrust flames first (behind lander)
-        this.drawThrust(lander);
-        
         if (lander.crashed) {
             this.drawExplosion(x, y);
             return;
         }
+        
+        // Check if any thrust is active
+        const isThrusting = lander.fuel > 0 && (lander.thrustUp || lander.thrustDown || lander.thrustLeft || lander.thrustRight);
+        
+        // Calculate velocity-based tilt (lean in direction of travel)
+        const maxTilt = 0.25; // ~14 degrees max tilt
+        const tiltFactor = 0.003; // How much velocity affects tilt
+        const velocityTilt = Math.max(-maxTilt, Math.min(maxTilt, lander.vx * tiltFactor));
+        
+        // Always apply velocity-based rotation
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(velocityTilt);
+        
+        // Apply additional vibration and scale when thrusting
+        if (isThrusting) {
+            // Tiny random vibration
+            const vibrationAmount = 0.8;
+            const offsetX = (Math.random() - 0.5) * vibrationAmount;
+            const offsetY = (Math.random() - 0.5) * vibrationAmount;
+            ctx.translate(offsetX, offsetY);
+            
+            // Subtle rotation vibration (z-axis)
+            const rotationAmount = (Math.random() - 0.5) * 0.03; // ~1.7 degrees max
+            ctx.rotate(rotationAmount);
+            
+            // Subtle scale pulsing (1.0 to 1.02)
+            const scaleAmount = 1.0 + Math.random() * 0.02;
+            ctx.scale(scaleAmount, scaleAmount);
+        }
+        
+        ctx.translate(-x, -y);
+        
+        // Draw thrust flames (now within rotated context, behind lander)
+        this.drawThrust(lander);
         
         // Lander body
         ctx.fillStyle = '#c0c0c0';
@@ -219,6 +251,9 @@ export class Renderer {
         
         // Top thruster
         ctx.fillRect(x - 6, y - h/2 + 5, 12, 8);
+        
+        // Restore context (rotation/vibration/scale was applied)
+        ctx.restore();
     }
     
     drawThrust(lander) {
