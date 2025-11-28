@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moon Lander</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <div id="game-container">
+        <canvas id="game-canvas"></canvas>
+        <div id="hud">
+            <div class="hud-item">
+                <span class="hud-label">FUEL</span>
+                <div class="fuel-bar">
+                    <div id="fuel-fill"></div>
+                </div>
+            </div>
+            <div class="hud-item">
+                <span class="hud-label">VELOCITY</span>
+                <span id="velocity-display">0.0</span>
+                <span class="hud-unit">m/s</span>
+            </div>
+            <div class="hud-item">
+                <span class="hud-label">ALTITUDE</span>
+                <span id="altitude-display">0</span>
+                <span class="hud-unit">m</span>
+            </div>
+            <div class="hud-item">
+                <span class="hud-label">LEVEL</span>
+                <span id="level-display">1</span>
+            </div>
+        </div>
+        <div id="message-overlay" class="hidden">
+            <div id="message-content">
+                <h2 id="message-title"></h2>
+                <p id="message-text"></p>
+                <button id="message-button">Continue</button>
+            </div>
+        </div>
+        <div id="start-screen">
+            <h1>🚀 MOON LANDER</h1>
+            <div class="instructions">
+                <h3>Controls</h3>
+                <p><kbd>↑</kbd> Main thruster (up)</p>
+                <p><kbd>↓</kbd> Reverse thruster (down)</p>
+                <p><kbd>←</kbd> Thrust right (move left)</p>
+                <p><kbd>→</kbd> Thrust left (move right)</p>
+                <h3>Objective</h3>
+                <p>Navigate from the <span class="start-marker">START</span> platform to the <span
+                        class="end-marker">FINISH</span> platform.</p>
+                <p>Land gently (velocity &lt; 2 m/s) to complete the level!</p>
+            </div>
+            <button id="start-button">START GAME</button>
+        </div>
+    </div>
+    <script type="module" src="js/main.js"></script>
+</body>
+
+</html>
